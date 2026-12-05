@@ -124,7 +124,9 @@ window.WEDDING = {
 
   // 애프터 파티 참석 의사 (SHARE 바로 위). 버튼 → 이름(필수)·연락처·동반 인원 → 구글 설문지 'After Party 참석 의사'로 들어간다.
   // 명단은 구글 설문지 편집 화면의 '응답' 탭에서 본다. form·fields는 그 설문지의 제출 주소와 칸 번호
+  // show: false면 섹션·메뉴 항목이 모두 사라진다. 다시 넣을 때는 true로만 바꾸면 된다 (2026-12-05 사용자: 파티룸 안 하기로 해서 우선 숨김)
   afterParty: {
+    show: false,
     label: 'After Party',
     text: '예식 후 애프터 파티를 준비하고 있습니다.\n함께하실 분은 참석 의사를 남겨 주세요.',
     en: "We're hosting an after party following the ceremony.\nIf you'd like to join us, please let us know.",
@@ -955,7 +957,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
   </section>` : '';
 
   const AP = W.afterParty;
-  const partyOn = !!(AP && has(AP.form));
+  const partyOn = !!(AP && AP.show !== false && has(AP.form));
   const party = partyOn ? `
   <section class="party" id="afterparty">
     <div data-reveal>
